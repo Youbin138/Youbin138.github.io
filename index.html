@@ -5,30 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>幼玢 | 个人博客</title>
     <style>
-        /* --- 科幻主题变量定义 --- */
+      /* --- 科幻主题变量 --- */
 :root {
-    --bg-deep: #0a0a0f;          /* 深邃星空黑 */
-    --bg-card: #12121a;          /* 卡片底色 */
-    --bg-card-hover: #1c1c2e;    /* 卡片悬浮色 */
-    --text-main: #e0e0e0;        /* 主文字色 */
-    --text-sub: #8a8aa0;         /* 副文字色 */
-    --neon-cyan: #00d4ff;        /* 霓虹青色 - 主强调色 */
-    --neon-magenta: #ff00ff;     /* 霓虹品红 - 辅助色 */
-    --neon-green: #00ff88;       /* 荧光绿 - 点缀色 */
-    --border-glow: rgba(0, 212, 255, 0.3); /* 边框发光 */
-    --font-tech: 'Orbitron', 'Share Tech Mono', monospace; /* 科技感字体 */
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #1c1c2e;
+    --text-main: #e0e0e0;
+    --text-sub: #8a8aa0;
+    --neon-cyan: #00d4ff;
+    --neon-magenta: #ff00ff;
+    --neon-green: #00ff88;
+    --border-glow: rgba(0, 212, 255, 0.3);
+    --font-tech: 'Orbitron', 'Share Tech Mono', monospace;
 }
 
-/* --- 全局重置与背景 --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     background-color: var(--bg-deep);
-    /* 电路板网格背景 */
+    /* 背景网格 */
     background-image: 
         linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
@@ -37,52 +32,58 @@ body {
     line-height: 1.8;
     color: var(--text-main);
     min-height: 100vh;
-    padding: 40px 20px;
+    display: flex; /* 让主容器垂直居中 */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
 
-/* --- 主容器：像一块悬浮的黑色面板 --- */
+/* --- 横版主容器（Flex布局）--- */
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    background: rgba(18, 18, 26, 0.85); /* 半透明卡片 */
-    backdrop-filter: blur(10px);        /* 毛玻璃效果 */
+    max-width: 1000px; /* 变宽了 */
+    width: 100%;
+    background: rgba(18, 18, 26, 0.85);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border-glow);
     border-radius: 12px;
-    padding: 40px;
-    /* 霓虹光晕阴影 */
+    display: flex; /* 核心：左右分栏 */
+    flex-direction: row; /* 横向排列 */
     box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), inset 0 0 20px rgba(0, 212, 255, 0.05);
+    overflow: hidden;
 }
 
-/* --- 头部区域 --- */
-header {
+/* --- 左侧：个人信息（固定宽度）--- */
+.sidebar {
+    width: 320px;
+    padding: 40px 30px;
+    border-right: 1px dashed var(--border-glow); /* 中间的分割线 */
     text-align: center;
-    padding-bottom: 30px;
-    border-bottom: 1px dashed var(--border-glow);
-    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .avatar {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 20px;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 40px;
+    font-size: 48px;
     font-weight: bold;
     color: #fff;
-    /* 头像外发光 */
     box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px rgba(255, 0, 255, 0.4);
 }
 
 header h1 {
     font-family: var(--font-tech);
-    font-size: 2.2rem;
+    font-size: 2rem;
     letter-spacing: 2px;
     color: #fff;
-    /* 标题霓虹发光 */
     text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
     margin-bottom: 10px;
 }
@@ -93,46 +94,49 @@ header h1 {
     letter-spacing: 1px;
     font-size: 0.9rem;
     text-transform: uppercase;
+    margin-bottom: 30px;
 }
 
-/* --- 社交图标 --- */
 .social-links {
     display: flex;
     justify-content: center;
     gap: 20px;
-    margin-top: 20px;
 }
 
 .social-links a {
     color: var(--text-sub);
     transition: all 0.3s ease;
-    font-size: 20px;
+    font-size: 24px;
 }
 
 .social-links a:hover {
     color: var(--neon-cyan);
-    /* 图标悬浮发光 */
     filter: drop-shadow(0 0 8px var(--neon-cyan));
 }
 
-/* --- 各个板块 --- */
+/* --- 右侧：主要内容（自适应剩余空间）--- */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* 各个板块之间的间距 */
+}
+
 .section {
-    margin-bottom: 40px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* 不需要下边框了，改用间距 */
 }
 
 .section-title {
     font-family: var(--font-tech);
     font-size: 1.2rem;
     color: var(--neon-cyan);
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* 标题前的装饰方块 */
 .section-title::before {
     content: "";
     display: inline-block;
@@ -144,15 +148,15 @@ header h1 {
 
 .about-text {
     color: var(--text-sub);
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1.9;
 }
 
-/* --- 求学经历列表 --- */
+/* 求学经历 */
 .career-item {
     display: flex;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .career-dot {
@@ -165,27 +169,14 @@ header h1 {
     flex-shrink: 0;
 }
 
-.career-content h3 {
-    color: #fff;
-    font-size: 1rem;
-    margin-bottom: 4px;
-}
+.career-content h3 { color: #fff; font-size: 1rem; margin-bottom: 4px; }
+.career-content .company { color: var(--neon-cyan); font-size: 0.9rem; }
+.career-content .period { color: var(--text-sub); font-size: 0.8rem; font-family: var(--font-tech); }
 
-.career-content .company {
-    color: var(--neon-cyan);
-    font-size: 0.9rem;
-}
-
-.career-content .period {
-    color: var(--text-sub);
-    font-size: 0.8rem;
-    font-family: var(--font-tech);
-}
-
-/* --- 联系方式卡片 --- */
+/* 联系方式网格 */
 .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, 1fr); /* 横向两列 */
     gap: 15px;
 }
 
@@ -200,7 +191,6 @@ header h1 {
     transition: all 0.3s ease;
 }
 
-/* 鼠标悬停时卡片发光并上浮 */
 .contact-item:hover {
     background: var(--bg-card-hover);
     border-color: var(--neon-cyan);
@@ -208,162 +198,147 @@ header h1 {
     transform: translateY(-3px);
 }
 
-.contact-icon {
-    color: var(--neon-cyan);
-    font-size: 18px;
-    width: 24px;
-    text-align: center;
-}
+.contact-icon { color: var(--neon-cyan); font-size: 18px; width: 24px; text-align: center; }
+.contact-info span { display: block; color: var(--text-sub); font-size: 0.8rem; margin-bottom: 2px; }
+.contact-info a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+.contact-info a:hover { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); }
 
-.contact-info span {
-    display: block;
-    color: var(--text-sub);
-    font-size: 0.8rem;
-    margin-bottom: 2px;
-}
-
-.contact-info a {
-    color: var(--text-main);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.contact-info a:hover {
-    color: var(--neon-cyan);
-    text-shadow: 0 0 8px var(--neon-cyan);
-}
-
-/* --- 页脚 --- */
+/* 页脚 */
 footer {
     text-align: center;
     color: var(--text-sub);
     font-size: 0.8rem;
     padding-top: 20px;
     border-top: 1px dashed var(--border-glow);
-    margin-top: 40px;
     font-family: var(--font-tech);
+    width: 100%;
 }
 
-footer a {
-    color: var(--neon-cyan);
-    text-decoration: none;
+/* 响应式：手机端自动变回竖版 */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px dashed var(--border-glow);
+        padding: 30px 20px;
+    }
+    .main-content {
+        padding: 30px 20px;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr; /* 手机上变回单列 */
+    }
 }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <div class="avatar">M</div>
-            <h1>幼玢</h1>
-            <p class="tagline">行星科学研究者 · 地质学爱好者 · 摄影狂热者</p>
+        <div class="container">
+        
+        <!-- 左侧：个人信息与头像 -->
+        <div class="sidebar">
+            <div class="avatar">Y</div> <!-- 已经把 M 改成 Y 啦 -->
+            <header>
+                <h1>幼玢</h1>
+                <p class="tagline">行星科学研究者 · 地质学爱好者 · 摄影狂热者</p>
+            </header>
+            
             <div class="social-links">
+                <!-- 只保留了 GitHub，并把链接改成了你自己的，如果不需要可以直接删掉这块 -->
                 <a href="https://github.com/Youbin138" title="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
                 </a>
-                
-                <a href="https://weibo.com" title="微博">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.739 5.443zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.194.573zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.642 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.581-.175-.402-.633.388-.998.428-1.86.008-2.473-.787-1.146-2.94-1.085-5.388-.031 0 0-.772.338-.574-.274.378-1.215.32-2.23-.268-2.82-1.333-1.34-4.875.045-7.916 3.091C2.09 10.899.947 13.164.947 15.124c0 3.747 4.805 6.027 9.508 6.027 6.164 0 10.271-3.582 10.271-6.428 0-1.718-1.449-2.693-2.667-3.074zm1.752-6.354c-.872-.987-2.16-1.39-3.397-1.212-.449.064-.759.477-.694.926.064.449.478.76.927.694.723-.104 1.474.13 1.986.71.514.582.678 1.39.461 2.131-.126.431.119.882.55 1.008.432.125.883-.12 1.008-.551.332-1.131.083-2.37-.841-3.706zm2.139-2.322c-1.678-1.9-4.155-2.681-6.518-2.346-.485.069-.822.518-.752 1.003.069.485.517.822 1.002.752 1.816-.258 3.717.343 5.005 1.803 1.287 1.458 1.69 3.434 1.161 5.224-.137.462.127.947.589 1.084.462.137.947-.127 1.084-.589.676-2.288.161-4.818-1.571-6.931z"/>
-                    </svg>
-                </a>
             </div>
-        </header>
+        </div>
 
-        <!-- About Section -->
-        <section class="section">
-            <h2 class="section-title">关于我</h2>
-            <div class="about-text">
-                你好！我是 Youbin，目前于南京大学攻读研究生，主攻行星科学，专注于月球方向的研究。在浩瀚的宇宙与微观的岩石之间探索，是我日常的科研浪漫。工作之余，我是一名摄影爱好者，也极度热爱电影艺术。我喜欢透过镜头和光影去观察世界，始终关注并思考着爱、生命与自由这些永恒的主题。相信对未知保持好奇，是保持生命力的源泉。
-            </div>
-        </section>
+        <!-- 右侧：主要介绍、经历与联系方式 -->
+        <div class="main-content">
+            <!-- 关于我 -->
+            <section class="section">
+                <h2 class="section-title">关于我</h2>
+                <div class="about-text">
+                    你好！我是幼玢，目前于南京大学攻读研究生，主攻行星科学，专注于月球方向的研究。在浩瀚的宇宙与微观的岩石之间探索，是我日常的科研浪漫。工作之余，我是一名摄影爱好者，也极度热爱电影艺术。我喜欢透过镜头和光影去观察世界，始终关注并思考着爱、生命与自由这些永恒的主题。相信对未知保持好奇，是保持生命力的源泉。
+                </div>
+            </section>
 
-        <!-- Career Section -->
-        <section class="section">
-            <h2 class="section-title">求学经历</h2>
-            <div class="career-item">
-                <div class="career-dot"></div>
-                <div class="career-content">
-                    <h3>本科生</h3>
-                    <p class="company">中国地质大学（武汉）</p>
-                    <p class="period">2021 年 - 2025 年</p>
+            <!-- 求学经历 -->
+            <section class="section">
+                <h2 class="section-title">求学经历</h2>
+                <div class="career-item">
+                    <div class="career-dot"></div>
+                    <div class="career-content">
+                        <h3>本科生</h3>
+                        <p class="company">中国地质大学（武汉）</p>
+                        <p class="period">2021 年 - 2025 年</p>
+                    </div>
                 </div>
-            </div>
-            
-           
-            <div class="career-item">
-                <div class="career-dot"></div>
-                <div class="career-content">
-                    <h3>研究生</h3>
-                    <p class="company">南京大学</p>
-                    <p class="period">2025 年 - 至今</p>
+                <div class="career-item">
+                    <div class="career-dot"></div>
+                    <div class="career-content">
+                        <h3>研究生</h3>
+                        <p class="company">南京大学</p>
+                        <p class="period">2025 年 - 至今</p>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- 联系方式 -->
+            <section class="section">
+                <h2 class="section-title">联系方式</h2>
+                <div class="contact-grid">
+                    <!-- 邮箱 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <span>邮箱</span>
+                            <a href="mailto:1036882756@qq.com">1036882756@qq.com</a>
+                        </div>
+                    </div>
+                    <!-- 位置 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <span>位置</span>
+                            <a href="#">南京市, 中国</a>
+                        </div>
+                    </div>
+                    <!-- 网站 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <span>网站</span>
+                            <a href="https://Youbin138.github.io/">Youbin138.github.io</a>
+                        </div>
+                    </div>
+                    <!-- QQ -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <span>QQ</span>
+                            <a href="#">1036882756</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-  
-        <!-- Contact Section -->
-        <section class="section">
-            <h2 class="section-title">联系方式</h2>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span>邮箱</span>
-                        <a href="mailto:1036882756@qq.com">1036882756@qq.com</a>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span>位置</span>
-                        <a href="#">南京市, 中国</a>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span>网站</span>
-                        <a href="https://Youbin138.github.io/">Youbin138.github.io</a>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span>QQ</span>
-                        <a href="#">1036882756</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <p>© 2026 幼玢. 使用 ❤️ 构建</p>
-            <p style="margin-top: 8px;">
-                <a href="#">RSS</a> · <a href="#">站点地图</a>
-            </p>
-        </footer>
+            <!-- 页脚放到了右侧底部 -->
+            <footer>
+                <p>© 2026 幼玢. 使用 ❤️ 构建</p>
+            </footer>
+        </div>
     </div>
+
 </body>
 </html>
