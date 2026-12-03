@@ -130,7 +130,9 @@ header h1 {
 
 .section-title {
     font-family: var(--font-tech);
-    font-size: 1.2rem;
+    font-size: 2.0rem;
+    font-weight: bold; /* 加粗，让字体更显眼 */
+    font-family: "Times New Roman", Times, serif; /* 换成了新罗马字体 */
     color: var(--neon-cyan);
     margin-bottom: 15px;
     display: flex;
@@ -142,14 +144,15 @@ header h1 {
     content: "";
     display: inline-block;
     width: 8px;
-    height: 18px;
+    height: 26px;
     background: var(--neon-cyan);
     box-shadow: 0 0 10px var(--neon-cyan);
 }
 
 .about-text {
     color: var(--text-sub);
-    font-size: 0.95rem;
+    font-size: 1.2rem;
+    font-family: "Times New Roman", Times, serif; /* 换成了新罗马字体 */
     line-height: 1.9;
 }
 
@@ -170,9 +173,9 @@ header h1 {
     flex-shrink: 0;
 }
 
-.career-content h3 { color: #fff; font-size: 1rem; margin-bottom: 4px; }
-.career-content .company { color: var(--neon-cyan); font-size: 0.9rem; }
-.career-content .period { color: var(--text-sub); font-size: 0.8rem; font-family: var(--font-tech); }
+.career-content h3 { color: #fff; font-size: 1.2rem; margin-bottom: 4px; }
+.career-content .company { color: var(--neon-cyan); font-size: 1rem; }
+.career-content .period { color: var(--text-sub); font-size: 0.9rem; font-family: var(--font-tech); }
 
 /* 联系方式网格 */
 .contact-grid {
@@ -215,7 +218,15 @@ footer {
     width: 100%;
     margin-top: auto;
 }
+/* 👈 新增这一段，专门把“联系方式”推到底部！ */
+.contact-grid {
+    margin-bottom: 20px; /* 和底部保持一点距离 */
+}
 
+/* 魔法代码：找到右边包含联系方式的那个 section，让它顶开上方的空间 */
+.main-content > section:last-of-type {
+    margin-top: auto; 
+}
 /* 响应式：手机端自动变回竖版 */
 @media (max-width: 768px) {
     .container {
@@ -244,7 +255,7 @@ footer {
             <div class="avatar">Y</div> <!-- 已经把 M 改成 Y 啦 -->
             <header>
                 <h1>幼玢</h1>
-                <p class="tagline">行星科学研究者 · 地质学爱好者 · 摄影狂热者</p>
+                <p class="tagline">Planetary Scientist · Photography Enthusiast · Cinephile</p>
             </header>
             
             <div class="social-links">
@@ -261,36 +272,36 @@ footer {
         <div class="main-content">
             <!-- 关于我 -->
             <section class="section">
-                <h2 class="section-title">关于我</h2>
+                <h2 class="section-title">ABOUT ME</h2>
                 <div class="about-text">
-                    你好！我是幼玢，目前于南京大学攻读研究生，主攻行星科学，专注于月球方向的研究。在浩瀚的宇宙与微观的岩石之间探索，是我日常的科研浪漫。工作之余，我是一名摄影爱好者，也极度热爱电影艺术。我喜欢透过镜头和光影去观察世界，始终关注并思考着爱、生命与自由这些永恒的主题。相信对未知保持好奇，是保持生命力的源泉。
+                    Hello! I am Youbin, currently a graduate student at Nanjing University, majoring in Planetary Science with a focus on lunar research. Exploring between the vast universe and microscopic rocks is the daily romance of my scientific research. Outside of work, I am a photography enthusiast and a great lover of cinematic art. I enjoy observing the world through lenses and light, and I have always been attentive to and reflective upon the eternal themes of love, life, and freedom. I believe that maintaining curiosity about the unknown is the wellspring that keeps life vibrant.
                 </div>
             </section>
 
             <!-- 求学经历 -->
             <section class="section">
-                <h2 class="section-title">求学经历</h2>
+                <h2 class="section-title">EDUCATION</h2>
                 <div class="career-item">
                     <div class="career-dot"></div>
                     <div class="career-content">
-                        <h3>本科生</h3>
-                        <p class="company">中国地质大学（武汉）</p>
-                        <p class="period">2021 年 - 2025 年</p>
+                        <h3>Undergraduate</h3>
+                        <p class="company">China University of Geosciences (Wuhan)</p>
+                        <p class="period">2021 - 2025</p>
                     </div>
                 </div>
                 <div class="career-item">
                     <div class="career-dot"></div>
                     <div class="career-content">
-                        <h3>研究生</h3>
-                        <p class="company">南京大学</p>
-                        <p class="period">2025 年 - 至今</p>
+                        <h3>Graduate Student</h3>
+                        <p class="company">Nanjing University</p>
+                        <p class="period">2025 - Present</p>
                     </div>
                 </div>
             </section>
 
             <!-- 联系方式 -->
             <section class="section">
-                <h2 class="section-title">联系方式</h2>
+                <h2 class="section-title">CONTACTS</h2>
                 <div class="contact-grid">
                     <!-- 邮箱 -->
                     <div class="contact-item">
@@ -298,7 +309,7 @@ footer {
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         </div>
                         <div class="contact-info">
-                            <span>邮箱</span>
+                            <span>email</span>
                             <a href="mailto:1036882756@qq.com">1036882756@qq.com</a>
                         </div>
                     </div>
@@ -308,7 +319,7 @@ footer {
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                         </div>
                         <div class="contact-info">
-                            <span>位置</span>
+                            <span>location</span>
                             <a href="#">南京市, 中国</a>
                         </div>
                     </div>
@@ -318,7 +329,7 @@ footer {
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
                         </div>
                         <div class="contact-info">
-                            <span>网站</span>
+                            <span>website</span>
                             <a href="https://Youbin138.github.io/">Youbin138.github.io</a>
                         </div>
                     </div>
