@@ -215,7 +215,15 @@ footer {
     width: 100%;
     margin-top: auto;
 }
+/* 👈 新增这一段，专门把“联系方式”推到底部！ */
+.contact-grid {
+    margin-bottom: 20px; /* 和底部保持一点距离 */
+}
 
+/* 魔法代码：找到右边包含联系方式的那个 section，让它顶开上方的空间 */
+.main-content > section:last-of-type {
+    margin-top: auto; 
+}
 /* 响应式：手机端自动变回竖版 */
 @media (max-width: 768px) {
     .container {
