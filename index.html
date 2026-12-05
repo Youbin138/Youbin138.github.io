@@ -34,10 +34,10 @@
         line-height: 1.8;
         color: var(--text-main);
         min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
+         display: flex;
+    align-items: stretch; /* 👈 让高度也撑满 */
+    justify-content: flex-start; /* 👈 改成左对齐 */
+    padding: 0;
     }
 
     /* --- 主容器 --- */
@@ -123,12 +123,13 @@
 
     /* --- 右侧：主要内容 --- */
     .main-content {
-        flex: 1;
-        padding: 50px;
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-        overflow-y: auto; /* 内容多时允许滚动 */
+        flex: 1; 
+    width: 100%; /* 👈 加上这句 */
+    padding: 60px 80px; /* 可以保留左右的内边距，这样文字不会紧贴着屏幕边缘 */
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    overflow-y: auto;
     }
 
     .section-title {
@@ -157,7 +158,8 @@
         font-size: 1.2rem;
         font-family: "Times New Roman", Times, serif; /* 保持你要求的新罗马字体 */
         line-height: 1.9;
-        max-width: 900px;
+        width: 100%; /* 👈 确保它占满可用空间 */
+    /* 删掉之前的 max-width: 900px; */
     }
 
     /* 求学经历 */
