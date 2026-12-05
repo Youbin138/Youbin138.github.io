@@ -137,11 +137,24 @@ body {
         background: rgba(255, 255, 255, 0.6); /* 👈 加一层 60% 透明的白底，文字瞬间清晰 */
     }
 
-    .section-title {
-    color: #1a0b2e; /* 👈 换成了非常深的紫色，和底图呼应，但依然清晰 */
+  .section-title {
+    font-family: var(--font-tech);
     font-size: 2.2rem;
-    font-weight: bold; 
-    text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.9); /* 👈 加一点白色立体阴影 */
+    font-weight: bold;
+    color: #1a0b2e; /* 深紫色字 */
+    display: inline-flex; /* 👈 关键：让背景板只包裹文字，不占满整行 */
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 1px;
+    
+    /* 👇 新增的背景板样式 */
+    background: rgba(255, 255, 255, 0.6); /* 60% 透明度的白底 */
+    padding: 8px 20px; /* 给文字留出内边距 */
+    border-radius: 8px; /* 圆角 */
+    border: 1px solid rgba(255, 255, 255, 0.8); /* 浅白边框 */
+    backdrop-filter: blur(8px); /* 磨砂模糊效果 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* 非常微弱的阴影 */
+    margin-bottom: 25px; /* 和下方内容的间距 */
 }
 
 
