@@ -135,16 +135,11 @@ body {
     }
 
     .section-title {
-        font-family: var(--font-tech);
-        font-size: 2.2rem;
-        font-weight: 600;
-        color: var(--accent-color);
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        letter-spacing: 1px;
-    }
+    color: #1a0b2e; /* 👈 换成了非常深的紫色，和底图呼应，但依然清晰 */
+    font-size: 2.2rem;
+    font-weight: bold; 
+    text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.9); /* 👈 加一点白色立体阴影 */
+}
 
     .section-title::before {
         content: "";
@@ -156,13 +151,14 @@ body {
     }
 
     .about-text {
-        color: var(--text-sub);
-        font-size: 2rem;
-        font-family: "Times New Roman", Times, serif; /* 保持你要求的新罗马字体 */
-        line-height: 1.9;
-        width: 100%; /* 👈 确保它占满可用空间 */
-    /* 删掉之前的 max-width: 900px; */
-    }
+    color: #1a1a1a; /* 👈 从灰变纯黑，立刻清晰 */
+    font-size: 1.4rem;
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.9;
+    width: 100%; 
+    font-weight: 500; /* 👈 稍微加粗一点 */
+    text-shadow: 0px 0px 8px rgba(255,255,255, 0.8); /* 👈 加一点白色微光，让字和背景区分开 */
+}
 
     /* 求学经历 */
     .career-item {
@@ -180,9 +176,21 @@ body {
         flex-shrink: 0;
     }
 
-    .career-content h3 { color: var(--text-main); font-size: 2rem; margin-bottom: 4px; font-weight: 600; }
-    .career-content .company { color: var(--text-sub); font-size: 2rem; margin-bottom: 2px; }
-    .career-content .period { color: var(--text-light); font-size: 1.8rem; font-family: var(--font-tech); }
+.career-content h3 { 
+    color: #000000; /* 纯黑 */
+    font-size: 1.5rem; 
+    font-weight: 700; /* 加粗 */
+}
+.career-content .company { 
+    color: #222222; /* 接近纯黑 */
+    font-size: 1.25rem; 
+    font-weight: 500; 
+}
+.career-content .period { 
+    color: #444444; /* 稍微深一点的灰色，比原来亮很多 */
+    font-size: 1.1rem; 
+    font-weight: 600;
+}
 
     /* 联系方式网格 */
     .contact-grid {
