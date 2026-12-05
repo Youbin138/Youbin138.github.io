@@ -154,16 +154,35 @@ body {
 }
 
 
-
-    .about-text {
-    color: #1a1a1a; /* 👈 从灰变纯黑，立刻清晰 */
+.about-text {
+    color: #1a1a1a; /* 保持深色文字 */
     font-size: 1.4rem;
     font-family: "Times New Roman", Times, serif;
     line-height: 1.9;
     width: 100%; 
-    font-weight: 500; /* 👈 稍微加粗一点 */
-    text-shadow: 0px 0px 8px rgba(255,255,255, 0.8); /* 👈 加一点白色微光，让字和背景区分开 */
+    font-weight: 500; 
+    text-shadow: 0px 0px 8px rgba(255,255,255, 0.8); 
+
+    /* 👇 从这里开始是新加的卡片样式 👇 */
+    background: rgba(255, 255, 255, 0.5); /* 半透明白底，让底图透出来 */
+    padding: 20px 25px; /* 文字四周留点白，像卡片一样 */
+    border-radius: 12px; /* 圆角 */
+    border: 1px solid rgba(255, 255, 255, 0.7); /* 细白边框 */
+    backdrop-filter: blur(8px); /* 磨砂玻璃模糊效果 */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03); /* 非常淡的初始阴影 */
+    
+    /* 鼠标悬浮时的过渡动画（0.3秒） */
+    transition: all 0.3s ease; 
 }
+
+/* 👇 鼠标放上去的互动效果 👇 */
+.about-text:hover {
+    background: rgba(255, 255, 255, 0.8); /* 悬浮时变亮一点 */
+    border-color: #ffffff; /* 边框变纯白 */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1); /* 阴影加深，浮起来 */
+    transform: translateY(-4px); /* 向上浮动 4 像素 */
+}
+   
 
     /* 求学经历 */
     .career-item {
