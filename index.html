@@ -97,14 +97,10 @@ body {
     }
 
     .tagline {
-        color: var(--text-sub);
-        font-family: var(--font-tech);
-        letter-spacing: 1px;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        margin-bottom: 35px;
-        line-height: 1.6;
-    }
+    color: #333333; /* 👈 从浅灰改成深灰 */
+    font-weight: 600;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8); /* 加白边防止背景干扰 */
+}
 
     .social-links {
         display: flex;
@@ -132,6 +128,7 @@ body {
     flex-direction: column;
     gap: 40px;
     overflow-y: auto;
+        background: rgba(255, 255, 255, 0.6); /* 👈 加一层 60% 透明的白底，文字瞬间清晰 */
     }
 
     .section-title {
