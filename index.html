@@ -20,12 +20,16 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-        background-color: var(--bg-deep);
-        /* 大理石质感背景（通过多层极淡的渐变色叠加模拟） */
-        background-image: 
-            radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 50%),
-            radial-gradient(circle at 85% 30%, rgba(240, 240, 245, 0.8) 0%, transparent 50%),
-            repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 10px);
+        body {
+    /* 原来的颜色背景保留，作为图片加载不出来时的备用 */
+    background-color: #f5f5f7; 
+    
+    /* 这里换成你的图片名字，如果是放在 images 文件夹里，就是 url('images/bg.jpg') */
+    background-image: url('b2230f6bbc502ea1282d7e9a78a2ac2c.jpg'); 
+    background-size: cover; /* 让图片自动缩放铺满整个屏幕 */
+    background-position: center; /* 让图片居中显示 */
+    background-attachment: fixed; /* 页面滚动时，背景图不动（视差效果） */
+    background-repeat: no-repeat; /* 防止图片重复 */
         font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
         line-height: 1.8;
         color: var(--text-main);
