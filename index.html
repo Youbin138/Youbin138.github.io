@@ -96,10 +96,16 @@ body {
         font-weight: 500;
     }
 
-    .tagline {
-    color: #333333; /* 👈 从浅灰改成深灰 */
-    font-weight: 600;
-    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.9); /* 加白边防止背景干扰 */
+.tagline {
+    color: #333333; 
+    font-family: var(--font-tech);
+    letter-spacing: 1.5px; /* 👈 字变大后，字间距稍微拉开一点更好看 */
+    font-size: 1.1rem; /* 👈 核心修改：从 0.85rem 改成 1.1rem（或者 1.2rem） */
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    font-weight: 600; /* 👈 保持加粗 */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9); /* 👈 保留白色微光，保证清晰 */
 }
 
     .social-links {
