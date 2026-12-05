@@ -19,15 +19,15 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    body {
-       body {
-    background-color: #f5f5f7; 
-    background-image: url('b2230f6bbc502ea1282d7e9a78a2ac2c.jpg'); 
+body {
+    /* 移除纯色背景，让图片露出来 */
+    background-color: transparent; 
+    background-image: url('b2230f6bbc502ea1282d7e9a78a2ac2c.jpg');
     background-size: cover;
     background-position: center center;
     background-attachment: fixed;
     background-repeat: no-repeat;
-    
+
     font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
     line-height: 1.8;
     color: var(--text-main);
@@ -36,6 +36,7 @@
     align-items: center;
     justify-content: center;
     padding: 0;
+    margin: 0;
 }
 
 .container {
@@ -44,9 +45,9 @@
     height: 100vh;
     max-height: none;
     
-    /* 👇 暴力测试：直接给它一个透明度极低的背景 */
-    background: rgba(255, 255, 255, 0.1); /* 改成了 0.1，如果这还看不到图，说明是图的问题 */
-    backdrop-filter: none; /* 👈 把毛玻璃彻底关掉 */
+    /* 保留你写好的 0.1 透明度 */
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: none; 
     
     border: none;
     border-radius: 0;
