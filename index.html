@@ -137,24 +137,20 @@ body {
         background: rgba(255, 255, 255, 0.6); /* 👈 加一层 60% 透明的白底，文字瞬间清晰 */
     }
 
-  .section-title {
+.section-title {
     font-family: var(--font-tech);
     font-size: 2.2rem;
     font-weight: bold;
-    color: #1a0b2e; /* 深紫色字 */
-    display: inline-flex; /* 👈 关键：让背景板只包裹文字，不占满整行 */
+    color: #1a0b2e;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
     letter-spacing: 1px;
     
-    /* 👇 新增的背景板样式 */
-    background: rgba(255, 255, 255, 0.6); /* 60% 透明度的白底 */
-    padding: 8px 20px; /* 给文字留出内边距 */
-    border-radius: 8px; /* 圆角 */
-    border: 1px solid rgba(255, 255, 255, 0.8); /* 浅白边框 */
-    backdrop-filter: blur(8px); /* 磨砂模糊效果 */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* 非常微弱的阴影 */
-    margin-bottom: 25px; /* 和下方内容的间距 */
+    /* 👇 底部下划线样式 */
+    border-bottom: 3px solid rgba(26, 11, 46, 0.8); /* 深紫色底线 */
+    padding-bottom: 5px; /* 距离底线的距离 */
+    margin-bottom: 25px;
 }
 
 
